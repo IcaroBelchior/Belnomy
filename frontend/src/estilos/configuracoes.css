@@ -1,0 +1,148 @@
+.cfg {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.cfg-coluna {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+.cfg-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  font-size: 32px;
+  color: var(--titulo);
+  margin: 0 0 6px;
+}
+
+.cfg-subtitulo {
+  color: var(--texto-secundario);
+  font-size: 14px;
+  margin: 0 0 36px;
+}
+
+.cfg-secao {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 32px;
+  padding: 28px 0;
+  border-top: 1px solid var(--borda);
+}
+
+.cfg-secao-cabecalho h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--titulo);
+  margin: 0 0 6px;
+}
+
+.cfg-secao-cabecalho p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--texto-secundario);
+  margin: 0;
+}
+
+.cfg-secao-corpo {
+  min-width: 0;
+}
+
+.cfg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cfg-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cfg-acoes-esquerda {
+  justify-content: flex-start;
+  margin-top: 16px;
+}
+
+.cfg-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cfg-linha .botao {
+  flex: none;
+}
+
+.cfg-valor {
+  margin: 0;
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+
+.cfg-valor-secundario {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--texto-secundario);
+}
+
+.cfg-sucesso {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--sucesso);
+}
+
+.cfg-aparelhos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cfg-aparelhos li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borda);
+}
+
+.cfg-aparelhos li:first-child {
+  padding-top: 0;
+}
+
+.cfg-etiqueta {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: rgba(143, 179, 240, 0.12);
+  color: var(--link);
+  font-size: 12px;
+  font-weight: 500;
+  vertical-align: 1px;
+}
+
+@media (max-width: 700px) {
+  .cfg-coluna {
+    padding: 28px 20px 72px;
+  }
+
+  .cfg-titulo {
+    font-size: 28px;
+  }
+
+  .cfg-secao {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 24px 0;
+  }
+
+  .cfg-linha {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,591 @@
+[
+  {
+    "caso": {
+      "id": 1,
+      "nome": "DPOC com secreção",
+      "texto": "Sr. José Almeida, 68 anos, masculino. DPOC, tabagista há 40 anos. Chega com dispneia aos mínimos esforços, tosse com secreção espessa e esverdeada, roncos difusos, SpO2 88% em ar ambiente, dificuldade para eliminar a secreção. Qual o diagnóstico prioritário, com NOC e NIC?",
+      "prioritario": "00031",
+      "secundarios": [
+        "00030"
+      ],
+      "noc": [
+        "0410",
+        "0402",
+        "3103"
+      ],
+      "nic": [
+        "3140",
+        "3250",
+        "3230",
+        "3320",
+        "3350"
+      ]
+    },
+    "segundos": "39.4",
+    "erro": null,
+    "achados": [
+      "dispneia aos mínimos esforços",
+      "tosse com secreção espessa e esverdeada",
+      "roncos difusos",
+      "hipoxemia (SpO2 88% em ar ambiente)",
+      "dificuldade para eliminar a secreção"
+    ],
+    "exemplos": [
+      {
+        "codigo": "gabarito-2",
+        "titulo": "Crise de asma (7 anos)",
+        "similaridade": 0.723
+      },
+      {
+        "codigo": "gabarito-3",
+        "titulo": "Insuficiência cardíaca descompensada",
+        "similaridade": 0.691
+      }
+    ],
+    "problemaCentral": "Acúmulo de secreção espessa e dificuldade para eliminar, causando hipoxemia e dispneia em paciente com DPOC.",
+    "coberturas": [
+      "00298 0F/1M",
+      "00030 0F/0M",
+      "00031 0F/0M",
+      "00039 0F/0M",
+      "00326 0F/1M",
+      "00032 0F/0M"
+    ],
+    "candidatos": [
+      "00298",
+      "00030",
+      "00031",
+      "00039",
+      "00326",
+      "00032"
+    ],
+    "prioritarioObtido": {
+      "codigo": "00031",
+      "titulo": "Desobstrução ineficaz das vias aéreas"
+    },
+    "prioritarioCerto": true,
+    "esperadoNosCandidatos": 3,
+    "secundarios": [
+      {
+        "codigo": "00030",
+        "entre": false
+      }
+    ],
+    "noc": [
+      {
+        "codigo": "0410",
+        "titulo": "Estado respiratório: vias aéreas desobstruídas",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "0402",
+        "titulo": "Estado respiratório: troca gasosa",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "3103",
+        "titulo": "Autocontrole: doença pulmonar obstrutiva crônica",
+        "situacao": "ligado no banco, mas não sugerido"
+      }
+    ],
+    "nic": [
+      {
+        "codigo": "3140",
+        "titulo": "Controle de vias aéreas",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "3250",
+        "titulo": "Estimulação da tosse",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "3230",
+        "titulo": "Fisioterapia respiratória",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "3320",
+        "titulo": "Oxigenoterapia",
+        "situacao": "ligado no banco, mas não sugerido"
+      },
+      {
+        "codigo": "3350",
+        "titulo": "Monitoração respiratória",
+        "situacao": "sugerido"
+      }
+    ],
+    "textoResposta": "**Problema central do caso:** Acúmulo de secreção espessa e dificuldade para eliminar, causando hipoxemia e dispneia em paciente com DPOC.\n\n**Diagnóstico prioritário:** 00031 — Desobstrução ineficaz das vias aéreas\n\nO diagnóstico prioritário é Desobstrução ineficaz das vias aéreas (00031) porque o achado 'dificuldade para eliminar a secreção' corresponde literalmente à característica definidora principal deste diagnóstico, sendo a causa direta dos outros sintomas. Os 'roncos difusos' indicam obstrução física do fluxo de ar, e a 'dispneia' é consequência da dificuldade em ventilar devido ao acúmulo de muco espesso. Embora haja hipoxemia (00030) e dispneia (00298), estes são resultados da desobstrução ineficaz; portanto, este diagnóstico cobre o problema central e a maior parte dos achados com sentido clínico coerente.\n\n**Outros diagnósticos aplicáveis**\n- 00298 — Tolerância à atividade diminuída: Dispneia aos mínimos esforços corresponde à característica definidora 'Dispneia ao esforço', mas a causa raiz é o acúmulo de secreção, não apenas a fadiga.\n- 00032 — Padrão respiratório ineficaz: Dispneia e roncos podem sugerir padrão respiratório ineficaz, mas a dificuldade específica para eliminar secreção aponta mais fortemente para desobstrução ineficaz.\n\n**Candidatos descartados**\n- 00030 — Troca de gases prejudicada: A hipoxemia está presente, mas os achados predominantes são o acúmulo de secreção e roncos, não sinais claros de inadequação na eliminação de CO2.\n- 00039 — Risco de aspiração: Não há evidências no caso de dificuldade para deglutir ou aspiração ativa; o risco é secundário à obstrução, não o diagnóstico primário.\n- 00326 — Habilidade de banhar-se diminuída: Os achados respiratórios e de secreção não indicam dificuldade específica para banhar-se como problema central.\n\n**NOC sugeridos**\n- 0410 — Estado respiratório: vias aéreas desobstruídas (ligado a 00031)\n- 0403 — Estado respiratório: ventilação (ligado a 00031, 00032)\n- 0415 — Estado respiratório (ligado a 00031, 00032)\n- 0402 — Estado respiratório: troca gasosa (ligado a 00032)\n\n**NIC sugeridas**\n- 3140 — Controle de vias aéreas (principal em 00031; principal em 00032)\n- 3230 — Fisioterapia respiratória (complementar em 00031)\n- 3250 — Estimulação da tosse (complementar em 00031)\n- 3350 — Monitoração respiratória (sugerida em 00031; sugerida em 00032)\n- 3160 — Aspiração de vias aéreas (sugerida em 00031)\n- 0840 — Posicionamento (sugerida em 00032)\n\n**O que ainda convém avaliar**\n- ausculta pulmonar para identificar estertores ou roncos\n- volume e consistência da secreção expectorada\n- frequência respiratória em repouso\n- esforço de tosse do paciente",
+    "diagnosticosEsperados": [
+      {
+        "id": 249,
+        "codigo": "00031",
+        "titulo": "Desobstrução ineficaz das vias aéreas"
+      },
+      {
+        "id": 111,
+        "codigo": "00030",
+        "titulo": "Troca de gases prejudicada"
+      }
+    ]
+  },
+  {
+    "caso": {
+      "id": 2,
+      "nome": "Crise de asma (7 anos)",
+      "texto": "Lucas Ferreira, 7 anos, masculino. Crise de asma, sibilância audível, tiragem intercostal, FR 38 irpm, agitado, fala frases curtas. A mãe relata que ele ficou sem usar a bombinha por uma semana. Qual o diagnóstico prioritário, com NOC e NIC?",
+      "prioritario": "00032",
+      "secundarios": [],
+      "noc": [
+        "0403",
+        "0704"
+      ],
+      "nic": [
+        "3210",
+        "3320"
+      ]
+    },
+    "segundos": "38.7",
+    "erro": null,
+    "achados": [
+      "crise de asma",
+      "sibilância audível",
+      "tiragem intercostal",
+      "frequência respiratória elevada (38 irpm)",
+      "agitação",
+      "fala frases curtas"
+    ],
+    "exemplos": [
+      {
+        "codigo": "gabarito-1",
+        "titulo": "DPOC com secreção",
+        "similaridade": 0.723
+      },
+      {
+        "codigo": "gabarito-5",
+        "titulo": "Cetoacidose diabética",
+        "similaridade": 0.71
+      }
+    ],
+    "problemaCentral": "Dificuldade respiratória aguda com sinais de esforço e hipoxia em criança.",
+    "coberturas": [
+      "00032 0F/1M",
+      "00030 0F/1M",
+      "00033 0F/0M",
+      "00400 0F/1M (só sinais fisiológicos)",
+      "00463 0F/0M",
+      "00031 0F/1M"
+    ],
+    "candidatos": [
+      "00032",
+      "00030",
+      "00033",
+      "00400",
+      "00463",
+      "00031"
+    ],
+    "prioritarioObtido": {
+      "codigo": "00032",
+      "titulo": "Padrão respiratório ineficaz"
+    },
+    "prioritarioCerto": true,
+    "esperadoNosCandidatos": 1,
+    "secundarios": [],
+    "noc": [
+      {
+        "codigo": "0403",
+        "titulo": "Estado respiratório: ventilação",
+        "situacao": "ligado no banco, mas não sugerido"
+      },
+      {
+        "codigo": "0704",
+        "titulo": "Autocontrole: asma",
+        "situacao": "sugerido"
+      }
+    ],
+    "nic": [
+      {
+        "codigo": "3210",
+        "titulo": "Controle da asma",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "3320",
+        "titulo": "Oxigenoterapia",
+        "situacao": "sugerido"
+      }
+    ],
+    "textoResposta": "**Problema central do caso:** Dificuldade respiratória aguda com sinais de esforço e hipoxia em criança.\n\n**Diagnóstico prioritário:** 00032 — Padrão respiratório ineficaz\n\nO diagnóstico prioritário é Padrão respiratório ineficaz porque reúne o maior número de achados do caso com sentido clínico correspondente: a sibilância indica sons adventícios, a tiragem indica uso aumentado da musculatura acessória (retração subcostal), e a frequência de 38 irpm indica ritmo alterado. A agitação e a fala curta refletem o esforço para manter a ventilação adequada em uma crise de asma não controlada. Este diagnóstico é prioritário sobre Troca de gases prejudicada porque descreve o mecanismo central (a dificuldade respiratória) que pode levar à troca gasosa inadequada, sendo mais abrangente para guiar intervenções imediatas como controle de vias aéreas e oxigenoterapia.\n\n**Outros diagnósticos aplicáveis**\n- 00030 — Troca de gases prejudicada: Aplicável devido à frequência respiratória elevada (38 irpm) que indica ritmo alterado, mas os demais achados não correspondem às características definidoras principais.\n- 00031 — Desobstrução ineficaz das vias aéreas: Aplicável devido à sibilância audível que corresponde a sons respiratórios adventícios, mas é menos abrangente que o padrão respiratório ineficaz.\n\n**Candidatos descartados**\n- 00033 — Ventilação espontânea prejudicada: Descartado porque a definição exige incapacidade de iniciar/manter respiração, e o paciente ainda está ventilando ativamente com sibilância e agitação.\n- 00400 — Ansiedade excessiva: Descartado pois a ansiedade é um diagnóstico de resposta emocional que requer relato de preocupação ou medo, não apenas sinais fisiológicos como agitação.\n- 00463 — Risco de sufocamento acidental: Descartado porque o paciente apresenta crise ativa com achados definidores de problemas respiratórios, e não apenas suscetibilidade a risco.\n\n**NOC sugeridos**\n- 0415 — Estado respiratório (ligado a 00032, 00030, 00031)\n- 0402 — Estado respiratório: troca gasosa (ligado a 00032, 00030)\n- 0704 — Autocontrole: asma (ligação complementar com 00032)\n\n**NIC sugeridas**\n- 3140 — Controle de vias aéreas (principal em 00032; principal em 00031)\n- 3320 — Oxigenoterapia (complementar em 00032; principal em 00030)\n- 3350 — Monitoração respiratória (sugerida em 00032; principal em 00030; sugerida em 00031)\n- 3210 — Controle da asma (complementar em 00032)\n- 0840 — Posicionamento (sugerida em 00032; sugerida em 00030)\n\n**O que ainda convém avaliar**\n- saturação de oxigênio em ar ambiente\n- pressão parcial de dióxido de carbono (PCO2)\n- frequência cardíaca\n- ausculta pulmonar detalhada",
+    "diagnosticosEsperados": [
+      {
+        "id": 135,
+        "codigo": "00032",
+        "titulo": "Padrão respiratório ineficaz"
+      }
+    ]
+  },
+  {
+    "caso": {
+      "id": 3,
+      "nome": "Insuficiência cardíaca descompensada",
+      "texto": "Dona Maria das Graças, 74 anos, feminino. Insuficiência cardíaca descompensada, edema bilateral em membros inferiores (+++/4+), ganho de 4 kg em 5 dias, ortopneia, estertores nas bases pulmonares, uso irregular de furosemida. Qual o diagnóstico prioritário, com NOC e NIC?",
+      "prioritario": "00026",
+      "secundarios": [],
+      "noc": [
+        "0603",
+        "0601",
+        "3106"
+      ],
+      "nic": [
+        "4130",
+        "5616",
+        "6680"
+      ]
+    },
+    "segundos": "40.1",
+    "erro": null,
+    "achados": [
+      "insuficiência cardíaca descompensada",
+      "edema bilateral em membros inferiores",
+      "ganho de peso rápido",
+      "ortopneia",
+      "estertores nas bases pulmonares",
+      "uso irregular de diuréticos"
+    ],
+    "exemplos": [
+      {
+        "codigo": "gabarito-5",
+        "titulo": "Cetoacidose diabética",
+        "similaridade": 0.758
+      },
+      {
+        "codigo": "gabarito-4",
+        "titulo": "Dor torácica (suspeita de IAM)",
+        "similaridade": 0.72
+      }
+    ],
+    "problemaCentral": "Retenção de líquidos causando sobrecarga circulatória e comprometimento respiratório em paciente com insuficiência cardíaca.",
+    "coberturas": [
+      "00032 1F/1M",
+      "00026 1F/1M",
+      "00031 1F/0M",
+      "00030 0F/0M",
+      "00421 0F/2M",
+      "00366 0F/0M"
+    ],
+    "candidatos": [
+      "00032",
+      "00026",
+      "00031",
+      "00030",
+      "00421",
+      "00366"
+    ],
+    "prioritarioObtido": {
+      "codigo": "00026",
+      "titulo": "Volume de líquidos excessivo"
+    },
+    "prioritarioCerto": true,
+    "esperadoNosCandidatos": 2,
+    "secundarios": [],
+    "noc": [
+      {
+        "codigo": "0603",
+        "titulo": "Gravidade da sobrecarga do volume de líquidos",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "0601",
+        "titulo": "Equilíbrio do volume de líquidos",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "3106",
+        "titulo": "Autocontrole: insuficiência cardíaca",
+        "situacao": "ligado no banco, mas não sugerido"
+      }
+    ],
+    "nic": [
+      {
+        "codigo": "4130",
+        "titulo": "Monitoração do volume de líquidos",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "5616",
+        "titulo": "Ensino: medicamentos prescritos",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "6680",
+        "titulo": "Monitoração de sinais vitais",
+        "situacao": "sugerido"
+      }
+    ],
+    "textoResposta": "**Problema central do caso:** Retenção de líquidos causando sobrecarga circulatória e comprometimento respiratório em paciente com insuficiência cardíaca.\n\n**Diagnóstico prioritário:** 00026 — Volume de líquidos excessivo\n\nO diagnóstico de Volume de líquidos excessivo é prioritário porque a definição de retenção excessiva de líquido intracelular e extracelular corresponde diretamente aos achados mais graves e frequentes do caso: edema bilateral (+++/4+), ganho de peso rápido (4 kg em 5 dias) e o uso irregular de diuréticos. A ortopneia e os estertores são consequências diretas dessa sobrecarga circulatória que compromete a função respiratória, tornando o tratamento da retenção de líquidos a intervenção fundamental para resolver o quadro central.\n\n**Outros diagnósticos aplicáveis**\n- 00032 — Padrão respiratório ineficaz: O diagnóstico é aplicável pois a ortopneia e o uso de musculatura acessória indicam dificuldade ventilatória, embora os achados principais (edema, ganho de peso) apontem mais para um problema circulatório primário.\n- 00031 — Desobstrução ineficaz das vias aéreas: Aplicável devido aos estertores e ortopneia, mas é secundário à causa raiz (sobrecarga de volume) que gera a obstrução ou dificuldade respiratória.\n- 00030 — Troca de gases prejudicada: Pode ocorrer como consequência da insuficiência cardíaca, mas não há achados específicos de hipoxemia ou alterações gasosas no caso para priorizar este diagnóstico sobre o volume excessivo.\n\n**Candidatos descartados**\n- 00421 — Volume de líquidos inadequado: Descartado porque a definição refere-se à diminuição de líquidos, enquanto o paciente apresenta ganho de peso e edema (sobrecarga).\n- 00366 — Carga excessiva de prestação de cuidados: Descartado pois não há evidências no caso de tensão multidimensional ou sofrimento do cuidador, focando-se apenas na fisiopatologia física.\n\n**NOC sugeridos**\n- 0603 — Gravidade da sobrecarga do volume de líquidos (ligado a 00026)\n- 0601 — Equilíbrio do volume de líquidos (ligado a 00026)\n- 0415 — Estado respiratório (ligado a 00032, 00031, 00030)\n- 0403 — Estado respiratório: ventilação (ligado a 00032, 00031)\n- 0402 — Estado respiratório: troca gasosa (ligado a 00032, 00030)\n\n**NIC sugeridas**\n- 4170 — Controle de hipervolemia (principal em 00026)\n- 4120 — Controle de volume de líquidos (sugerida em 00026)\n- 4130 — Monitoração do volume de líquidos (sugerida em 00026)\n- 6680 — Monitoração de sinais vitais (complementar em 00026)\n- 5616 — Ensino: medicamentos prescritos (complementar em 00026)\n\n**O que ainda convém avaliar**\n- peso corporal atual vs. peso de referência\n- frequência respiratória e ritmo\n- saturação de oxigênio arterial\n- pressão arterial sistólica e diastólica",
+    "diagnosticosEsperados": [
+      {
+        "id": 90,
+        "codigo": "00026",
+        "titulo": "Volume de líquidos excessivo"
+      }
+    ]
+  },
+  {
+    "caso": {
+      "id": 4,
+      "nome": "Dor torácica (suspeita de IAM)",
+      "texto": "Carlos Eduardo Nunes, 55 anos, masculino. Dor torácica em aperto há 40 minutos irradiando para o braço esquerdo, sudorese fria, náuseas, PA 160/100 mmHg, FC 104 bpm. Suspeita de infarto agudo do miocárdio. Qual o diagnóstico prioritário, com NOC e NIC?",
+      "prioritario": "00132",
+      "secundarios": [
+        "00240"
+      ],
+      "noc": [
+        "2102",
+        "1605",
+        "0400",
+        "0802"
+      ],
+      "nic": [
+        "1410",
+        "2210",
+        "4044",
+        "3320",
+        "6680"
+      ]
+    },
+    "segundos": "40.3",
+    "erro": null,
+    "achados": [
+      "dor torácica em aperto",
+      "irradiação para o braço esquerdo",
+      "sudorese fria",
+      "náuseas",
+      "hipertensão arterial sistêmica com PA 160/100 mmHg",
+      "taquicardia com FC 104 bpm"
+    ],
+    "exemplos": [
+      {
+        "codigo": "gabarito-3",
+        "titulo": "Insuficiência cardíaca descompensada",
+        "similaridade": 0.72
+      },
+      {
+        "codigo": "gabarito-2",
+        "titulo": "Crise de asma (7 anos)",
+        "similaridade": 0.698
+      }
+    ],
+    "problemaCentral": "Dor torácica aguda com sinais de isquemia miocárdica e resposta autonômica alterada.",
+    "coberturas": [
+      "00400 1F/1M (só sinais fisiológicos)",
+      "00007 1F/2M",
+      "00380 1F/0M",
+      "00255 0F/0M",
+      "00132 0F/0M",
+      "00032 0F/0M"
+    ],
+    "candidatos": [
+      "00400",
+      "00007",
+      "00380",
+      "00255",
+      "00132",
+      "00032"
+    ],
+    "prioritarioObtido": {
+      "codigo": "00132",
+      "titulo": "Dor aguda"
+    },
+    "prioritarioCerto": true,
+    "esperadoNosCandidatos": 5,
+    "secundarios": [
+      {
+        "codigo": "00240",
+        "entre": false
+      }
+    ],
+    "noc": [
+      {
+        "codigo": "2102",
+        "titulo": "Nível de dor",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "1605",
+        "titulo": "Controle da dor",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "0400",
+        "titulo": "Efetividade da bomba cardíaca",
+        "situacao": "ligado no banco, mas não sugerido"
+      },
+      {
+        "codigo": "0802",
+        "titulo": "Sinais vitais",
+        "situacao": "ligado no banco, mas não sugerido"
+      }
+    ],
+    "nic": [
+      {
+        "codigo": "1410",
+        "titulo": "Controle de dor: aguda",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "2210",
+        "titulo": "Administração de analgésicos",
+        "situacao": "ligado no banco, mas não sugerido"
+      },
+      {
+        "codigo": "4044",
+        "titulo": "Cuidados cardíacos: fase aguda",
+        "situacao": "ligado no banco, mas não sugerido"
+      },
+      {
+        "codigo": "3320",
+        "titulo": "Oxigenoterapia",
+        "situacao": "ligado no banco, mas não sugerido"
+      },
+      {
+        "codigo": "6680",
+        "titulo": "Monitoração de sinais vitais",
+        "situacao": "ligado no banco, mas não sugerido"
+      }
+    ],
+    "textoResposta": "**Problema central do caso:** Dor torácica aguda com sinais de isquemia miocárdica e resposta autonômica alterada.\n\n**Diagnóstico prioritário:** 00132 — Dor aguda\n\nO diagnóstico prioritário é Dor aguda (00132) porque a dor torácica em aperto irradiando para o braço esquerdo é o problema central e mais característico do caso. A definição de dor aguda como 'experiência sensorial e emocional desagradável associada a dano tecidual' se aplica perfeitamente, já que a dor é o sintoma principal que desencadeia as outras respostas (sudorese fria, náuseas, taquicardia). Embora existam achados de parâmetros vitais alterados (PA e FC), eles são consequências fisiológicas da dor intensa e do estresse agudo, não definindo um diagnóstico de enfermagem primário como 'risco' ou 'resposta emocional' sem relato cognitivo. A dor é o fator que une todos os achados descritos no caso.\n\n**Outros diagnósticos aplicáveis**\n- 00380 — Conforto físico prejudicado: A dor torácica e as náuseas correspondem à característica definidora 'Náusea' (forte) e sugerem sofrimento, mas não capturam a gravidade da resposta cardiovascular.\n\n**Candidatos descartados**\n- 00400 — Ansiedade excessiva: A cobertura automática é baixa (1 forte, 5 fracas/moderadas) e todos os achados são fisiológicos; a definição exige preocupação desproporcional com eventos ameaçadores, o que não está relatado no caso.\n- 00007 — Hipertermia: Não há evidência de febre ou elevação da temperatura corporal; a sudorese fria é um sinal autonômico, não necessariamente hipertermia.\n- 00255 — Síndrome da dor crônica: A dor é aguda (40 minutos), não crônica (>3 meses), e o diagnóstico exige recorrência ou impacto diário de longo prazo.\n- 00032 — Padrão respiratório ineficaz: Não há achados de dispneia, tiragem ou alteração explícita do ritmo respiratório; a taquicardia é cardíaca, não necessariamente respiratória.\n\n**NOC sugeridos**\n- 2102 — Nível de dor (ligado a 00132)\n- 2109 — Nível de desconforto (ligado a 00132, 00380)\n- 1605 — Controle da dor (ligado a 00132)\n\n**NIC sugeridas**\n- 1410 — Controle de dor: aguda (principal em 00132)\n- 6482 — Controle do ambiente: conforto (sugerida em 00132; principal em 00380)\n- 5340 — Presença (sugerida em 00380)\n\n**O que ainda convém avaliar**\n- ausculta cardíaca para ruídos de sopro ou estertores\n- eletrocardiograma (ECG) para alterações de ritmo ou isquemia\n- exame de sangue para troponina e creatinina quinase\n- avaliação da saturação de oxigênio",
+    "diagnosticosEsperados": [
+      {
+        "id": 130,
+        "codigo": "00240",
+        "titulo": "Risco de débito cardíaco diminuído"
+      },
+      {
+        "id": 294,
+        "codigo": "00132",
+        "titulo": "Dor aguda"
+      }
+    ]
+  },
+  {
+    "caso": {
+      "id": 5,
+      "nome": "Cetoacidose diabética",
+      "texto": "Fernanda Lima, 32 anos, feminino. Diabetes tipo 1, chega à emergência com poliúria, polidipsia, hálito cetônico, glicemia 480 mg/dL, desidratação e respiração rápida e profunda (Kussmaul). Gasometria com acidose metabólica. Qual o diagnóstico prioritário, com NOC e NIC?",
+      "prioritario": "00421",
+      "secundarios": [],
+      "noc": [
+        "0602",
+        "0600",
+        "2111",
+        "2300"
+      ],
+      "nic": [
+        "4180",
+        "2120",
+        "1911",
+        "2314"
+      ]
+    },
+    "segundos": "41.7",
+    "erro": null,
+    "achados": [
+      "poliúria",
+      "polidipsia",
+      "hálito cetônico",
+      "glicemia elevada (480 mg/dL)",
+      "desidratação",
+      "respiração rápida e profunda (Kussmaul)",
+      "acidose metabólica"
+    ],
+    "exemplos": [
+      {
+        "codigo": "gabarito-3",
+        "titulo": "Insuficiência cardíaca descompensada",
+        "similaridade": 0.758
+      },
+      {
+        "codigo": "gabarito-2",
+        "titulo": "Crise de asma (7 anos)",
+        "similaridade": 0.71
+      }
+    ],
+    "problemaCentral": "Desidratação e acidose metabólica devido à perda excessiva de líquidos por poliúria em paciente diabética.",
+    "coberturas": [
+      "00421 0F/0M",
+      "00030 0F/0M",
+      "00007 1F/0M",
+      "00026 0F/1M",
+      "00343 0F/0M",
+      "00423 0F/0M"
+    ],
+    "candidatos": [
+      "00421",
+      "00030",
+      "00007",
+      "00026",
+      "00343",
+      "00423"
+    ],
+    "prioritarioObtido": {
+      "codigo": "00421",
+      "titulo": "Volume de líquidos inadequado"
+    },
+    "prioritarioCerto": true,
+    "esperadoNosCandidatos": 1,
+    "secundarios": [],
+    "noc": [
+      {
+        "codigo": "0602",
+        "titulo": "Hidratação",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "0600",
+        "titulo": "Equilíbrio eletrolítico e ácido-base",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "2111",
+        "titulo": "Gravidade da hiperglicemia",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "2300",
+        "titulo": "Nível de glicose no sangue",
+        "situacao": "sugerido"
+      }
+    ],
+    "nic": [
+      {
+        "codigo": "4180",
+        "titulo": "Controle da hipovolemia",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "2120",
+        "titulo": "Controle da hiperglicemia",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "1911",
+        "titulo": "Controle acidobásico: acidose metabólica",
+        "situacao": "sugerido"
+      },
+      {
+        "codigo": "2314",
+        "titulo": "Administração de medicamentos: intravenosa (IV)",
+        "situacao": "ligado no banco, mas não sugerido"
+      }
+    ],
+    "textoResposta": "**Problema central do caso:** Desidratação e acidose metabólica devido à perda excessiva de líquidos por poliúria em paciente diabética.\n\n**Diagnóstico prioritário:** 00421 — Volume de líquidos inadequado\n\nO diagnóstico prioritário é Volume de líquidos inadequado porque reúne a maior parte dos achados: a desidratação confirma a definição de diminuição de líquido extracelular, enquanto a poliúria e polidipsia explicam o mecanismo da perda hídrica. A glicemia elevada (480 mg/dL) é um fator de risco direto que desvia água para as urinas, agravando a desidratação, e a acidose metabólica é uma consequência fisiológica da desregulação metabólica associada à hipovolemia e cetoacidose. Este diagnóstico explica o quadro central melhor do outros, pois os achados respiratórios (Kussmaul) são compensação para a acidose, não um problema primário de troca gasosa.\n\n**Outros diagnósticos aplicáveis**\n- Nenhum\n\n**Candidatos descartados**\n- 00030 — Troca de gases prejudicada: Embora haja respiração rápida, o achado predominante é a acidose metabólica e desidratação; não há evidência de hipoxemia ou troca gasosa inadequada como foco principal, sendo a alteração respiratória um mecanismo compensatório da acidose.\n- 00007 — Hipertermia: Não há registro de febre ou temperatura corporal elevada no caso; a desidratação é uma característica definidora, mas o diagnóstico exige elevação anormal da temperatura como resultado primário.\n- 00026 — Volume de líquidos excessivo: O caso apresenta claramente desidratação e poliúria, que são opostos à retenção excessiva de líquidos definida neste diagnóstico; a polidipsia aqui é sinal de perda hídrica, não excesso.\n- 00343 — Ingestão nutricional inadequada: Não há relato de ingestão alimentar insuficiente ou má nutrição; o quadro é metabólico e hídrico agudo, não nutricional crônico.\n- 00423 — Motilidade gastrintestinal prejudicada: Não há sinais de alteração motilidade gastrointestinal como diarreia, náuseas ou distensão abdominal; o hálito cetônico é respiratório/metabólico, não intestinal.\n\n**NOC sugeridos**\n- 0601 — Equilíbrio do volume de líquidos (ligado a 00421)\n- 0602 — Hidratação (ligado a 00421)\n- 0600 — Equilíbrio eletrolítico e ácido-base (ligação complementar com 00421)\n- 2111 — Gravidade da hiperglicemia (ligação complementar com 00421)\n- 2300 — Nível de glicose no sangue (ligação complementar com 00421)\n\n**NIC sugeridas**\n- 4120 — Controle de volume de líquidos (principal em 00421)\n- 4130 — Monitoração do volume de líquidos (principal em 00421)\n- 1911 — Controle acidobásico: acidose metabólica (complementar em 00421)\n- 2080 — Controle de volume de líquidos e eletrólitos (sugerida em 00421)\n- 2120 — Controle da hiperglicemia (complementar em 00421)\n- 4180 — Controle da hipovolemia (complementar em 00421)\n\n**O que ainda convém avaliar**\n- saturação de oxigênio\n- frequência respiratória\n- pressão arterial\n- glicemia capilar",
+    "diagnosticosEsperados": [
+      {
+        "id": 92,
+        "codigo": "00421",
+        "titulo": "Volume de líquidos inadequado"
+      }
+    ]
+  }
+]

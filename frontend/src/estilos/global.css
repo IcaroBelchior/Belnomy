@@ -1,0 +1,78 @@
+:root {
+  --fundo: #10162E;
+  --fundo-lateral: #0B1024;
+  --cartao: #1B2547;
+  --campo: #141B37;
+  --bolha-usuario: #243059;
+  --destaque: #C3CBE6;
+  --destaque-hover: #D4DAEF;
+  --texto-sobre-destaque: #10162E;
+  --titulo: #FFFFFF;
+  --texto: #E7EAF5;
+  --texto-secundario: #8C97BE;
+  --borda: #232E54;
+  --borda-forte: #34406C;
+  --link: #8FB3F0;
+  --erro: #F2A7A7;
+  --erro-fundo: #3A1E2B;
+  --sucesso: #A8D8B9;
+
+  --fonte-titulo: 'Lora', Georgia, serif;
+  --fonte-texto: 'Inter Variable', -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --raio-campo: 8px;
+  --raio-cartao: 16px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

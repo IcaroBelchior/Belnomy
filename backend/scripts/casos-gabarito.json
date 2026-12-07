@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "nome": "DPOC com secreção",
+    "conjunto": "desenvolvimento",
+    "texto": "Sr. José Almeida, 68 anos, masculino. DPOC, tabagista há 40 anos. Chega com dispneia aos mínimos esforços, tosse com secreção espessa e esverdeada, roncos difusos, SpO2 88% em ar ambiente, dificuldade para eliminar a secreção. Qual o diagnóstico prioritário, com NOC e NIC?",
+    "prioritario": "00031",
+    "secundarios": ["00030"],
+    "noc": ["0410", "0402", "3103"],
+    "nic": ["3140", "3250", "3230", "3320", "3350"]
+  },
+  {
+    "id": 2,
+    "nome": "Crise de asma (7 anos)",
+    "conjunto": "desenvolvimento",
+    "texto": "Lucas Ferreira, 7 anos, masculino. Crise de asma, sibilância audível, tiragem intercostal, FR 38 irpm, agitado, fala frases curtas. A mãe relata que ele ficou sem usar a bombinha por uma semana. Qual o diagnóstico prioritário, com NOC e NIC?",
+    "prioritario": "00032",
+    "secundarios": [],
+    "noc": ["0403", "0704"],
+    "nic": ["3210", "3320"]
+  },
+  {
+    "id": 3,
+    "nome": "Insuficiência cardíaca descompensada",
+    "conjunto": "desenvolvimento",
+    "texto": "Dona Maria das Graças, 74 anos, feminino. Insuficiência cardíaca descompensada, edema bilateral em membros inferiores (+++/4+), ganho de 4 kg em 5 dias, ortopneia, estertores nas bases pulmonares, uso irregular de furosemida. Qual o diagnóstico prioritário, com NOC e NIC?",
+    "prioritario": "00026",
+    "secundarios": [],
+    "noc": ["0603", "0601", "3106"],
+    "nic": ["4130", "5616", "6680"]
+  },
+  {
+    "id": 4,
+    "nome": "Dor torácica (suspeita de IAM)",
+    "conjunto": "desenvolvimento",
+    "texto": "Carlos Eduardo Nunes, 55 anos, masculino. Dor torácica em aperto há 40 minutos irradiando para o braço esquerdo, sudorese fria, náuseas, PA 160/100 mmHg, FC 104 bpm. Suspeita de infarto agudo do miocárdio. Qual o diagnóstico prioritário, com NOC e NIC?",
+    "prioritario": "00132",
+    "secundarios": ["00240"],
+    "noc": ["2102", "1605", "0400", "0802"],
+    "nic": ["1410", "2210", "4044", "3320", "6680"]
+  },
+  {
+    "id": 5,
+    "nome": "Cetoacidose diabética",
+    "conjunto": "desenvolvimento",
+    "texto": "Fernanda Lima, 32 anos, feminino. Diabetes tipo 1, chega à emergência com poliúria, polidipsia, hálito cetônico, glicemia 480 mg/dL, desidratação e respiração rápida e profunda (Kussmaul). Gasometria com acidose metabólica. Qual o diagnóstico prioritário, com NOC e NIC?",
+    "prioritario": "00421",
+    "secundarios": [],
+    "noc": ["0602", "0600", "2111", "2300"],
+    "nic": ["4180", "2120", "1911", "2314"]
+  }
+]
