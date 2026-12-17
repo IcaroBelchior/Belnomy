@@ -2,6 +2,14 @@ const { rotuloOrigem } = require('./ligacoes');
 
 const MIN_NOC_PRIORITARIO = 2;
 const MIN_NIC_PRIORITARIO = 2;
+const ORDEM = {
+  completo: ['aviso', 'problema', 'prioritario', 'aplicaveis', 'descartados', 'negados', 'condicao', 'noc', 'nic', 'avaliar'],
+  prioritario: ['aviso', 'problema', 'prioritario', 'avaliar'],
+  diagnosticos: ['aviso', 'problema', 'prioritario', 'aplicaveis', 'descartados', 'negados', 'avaliar'],
+  noc: ['aviso', 'prioritarioCurto', 'condicao', 'noc', 'avaliar'],
+  nic: ['aviso', 'prioritarioCurto', 'condicao', 'nic', 'avaliar'],
+  risco: ['aviso', 'problema', 'risco', 'prioritario', 'aplicaveis', 'descartados', 'negados', 'condicao', 'noc', 'nic', 'avaliar'],
+};
 
 // Confere a decisão dos diagnósticos: cada candidato numa seção só, evidências só do próprio candidato e aplicável só com achado correspondente.
 function conferirDecisao(decisao, candidatos, evidencias) {
@@ -154,35 +162,38 @@ function montarResposta(decisao, escolha, ctx) {
   const avaliar = (decisao.avaliar || []).map((x) => String(x).trim()).filter(Boolean);
   const problemaCentral = String(decisao.problema_central || '').trim();
   const justificativa = String(decisao.justificativa || '').trim();
-  const L = [];
-  if (problemaCentral) L.push(`**Problema central do caso:** ${problemaCentral}`, '');
-  L.push(`**Diagnóstico prioritário:** ${prior.codigo} — ${prior.titulo}`);
-  L.push(...linhasEdicao(ctx.anteriores || []));
-  L.push('');
-  if (avPrior.evidencias.length) {
-    L.push('**Achados do caso que sustentam o diagnóstico**');
-    L.push(...avPrior.evidencias.map((id) => `- ${textoEvidencia(id, ctx.evidencias)}`), '');
-  }
-  L.push(justificativa, '');
-  L.push('**Outros diagnósticos aplicáveis**');
-  L.push(...(aplicaveis.length
-    ? aplicaveis.map((a) => `- ${a.codigo} — ${titulo(a.codigo)}: ${a.motivo}${a.evidencias.length ? ` (${a.evidencias.map((id) => textoEvidencia(id, ctx.evidencias)).join('; ')})` : ''}`)
-    : ['- Nenhum']));
-  L.push('');
-  L.push('**Candidatos descartados**');
-  L.push(...(descartados.length ? descartados.map((a) => `- ${a.codigo} — ${titulo(a.codigo)}: ${a.motivo}`) : ['- Nenhum']));
-  L.push('');
-  if (ctx.condicoes.length) {
-    L.push(`**Condição clínica considerada:** ${ctx.condicoes.map((c) => c.nome).join(', ')} (planos de cuidado do livro de ligações NANDA-NOC-NIC)`, '');
-  }
-  L.push('**NOC sugeridos**');
-  L.push(...nocs.map(descreverNoc));
-  L.push('');
-  L.push('**NIC sugeridas**');
-  L.push(...nics.map(descreverNic));
-  L.push('');
-  L.push('**O que ainda convém avaliar**');
-  L.push(...(avaliar.length ? avaliar.map((x) => `- ${x}`) : ['- Sem sugestões']));
+  const negados = ctx.negados || [];
+  const ehRisco = (cod) => (ctx.candidatos.find((d) => d.codigo === cod) || {}).categoria === 'Potencial para deteriorar';
+  const riscos = [prior.codigo, ...aplicaveis.map((a) => a.codigo)].filter(ehRisco);
+  const secoes = {
+    aviso: ctx.poucosDados ? [`**Atenção:** o caso traz poucos dados. A análise abaixo é preliminar; colete os dados de "O que ainda convém avaliar" para confirmar.`, ''] : [],
+    problema: problemaCentral ? [`**Problema central do caso:** ${problemaCentral}`, ''] : [],
+    prioritario: [
+      `**Diagnóstico prioritário:** ${prior.codigo} — ${prior.titulo}`, ...linhasEdicao(ctx.anteriores || []), '',
+      ...(avPrior.evidencias.length ? ['**Achados do caso que sustentam o diagnóstico**', ...avPrior.evidencias.map((id) => `- ${textoEvidencia(id, ctx.evidencias)}`), ''] : []),
+      justificativa, '',
+    ],
+    prioritarioCurto: [`**Diagnóstico prioritário:** ${prior.codigo} — ${prior.titulo}`, ''],
+    risco: [
+      '**Diagnósticos de risco**',
+      ...(riscos.length ? riscos.map((c) => `- ${c} — ${titulo(c)}`) : ['- Nenhum diagnóstico de risco se aplicou entre os candidatos; veja os descartados abaixo.']), '',
+    ],
+    aplicaveis: [
+      '**Outros diagnósticos aplicáveis**',
+      ...(aplicaveis.length
+        ? aplicaveis.map((a) => `- ${a.codigo} — ${titulo(a.codigo)}: ${a.motivo}${a.evidencias.length ? ` (${a.evidencias.map((id) => textoEvidencia(id, ctx.evidencias)).join('; ')})` : ''}`)
+        : ['- Nenhum']), '',
+    ],
+    descartados: ['**Candidatos descartados**', ...(descartados.length ? descartados.map((a) => `- ${a.codigo} — ${titulo(a.codigo)}: ${a.motivo}`) : ['- Nenhum']), ''],
+    negados: negados.length ? [`**Achados negados no caso:** ${negados.join('; ')} (não foram usados como evidência)`, ''] : [],
+    condicao: ctx.condicoes.length ? [`**Condição clínica considerada:** ${ctx.condicoes.map((c) => c.nome).join(', ')} (planos de cuidado do livro de ligações NANDA-NOC-NIC)`, ''] : [],
+    noc: ['**NOC sugeridos**', ...nocs.map(descreverNoc), ''],
+    nic: ['**NIC sugeridas**', ...nics.map(descreverNic), ''],
+    avaliar: ['**O que ainda convém avaliar**', ...(avaliar.length ? avaliar.map((x) => `- ${x}`) : ['- Sem sugestões'])],
+  };
+  const foco = ORDEM[ctx.foco] ? ctx.foco : 'completo';
+  const L = ORDEM[foco].flatMap((nome) => secoes[nome]);
+  if (foco !== 'completo' && foco !== 'risco') L.push('', '_Mostrei só a parte que você pediu. Se quiser a análise completa, com diagnósticos, NOC e NIC, é só pedir._');
 
   const comEvidencias = (a) => ({ codigo: a.codigo, titulo: titulo(a.codigo), motivo: a.motivo, evidencias: a.evidencias.map((id) => ({ id, ...ctx.evidencias.get(id) })) });
   const estrutura = {
@@ -196,7 +207,34 @@ function montarResposta(decisao, escolha, ctx) {
     nic: nics,
     avaliar,
   };
-  return { texto: L.join('\n'), estrutura, avisos };
+  return { texto: L.join('\n').trim(), estrutura, avisos };
 }
 
-module.exports = { montarResposta, conferirDecisao };
+const TIPO_MUDANCA = { acrescentado: 'acrescentado', retirado: 'retirado', removido: 'retirado', alterado: 'alterado' };
+
+// Resumo do que mudou entre duas análises do mesmo paciente: dados do caso, prioritário, diagnósticos, NOC e NIC.
+function textoMudancas(anterior, nova, mudancasCaso = []) {
+  const L = ['**O que mudou em relação à análise anterior**'];
+  for (const m of mudancasCaso) L.push(`- No caso, ${TIPO_MUDANCA[m.tipo] || 'alterado'}: ${m.descricao}`);
+  const pa = anterior.prioritario;
+  const pn = nova.prioritario;
+  L.push(pa.codigo === pn.codigo
+    ? `- O diagnóstico prioritário continua ${pn.codigo} — ${pn.titulo}.`
+    : `- O diagnóstico prioritário mudou de ${pa.codigo} — ${pa.titulo} para ${pn.codigo} — ${pn.titulo}.`);
+  const diag = (e) => new Map([e.prioritario, ...e.aplicaveis].map((x) => [x.codigo, x.titulo]));
+  const comparar = (antes, depois, rotulo) => {
+    const entraram = [...depois.keys()].filter((c) => !antes.has(c));
+    const sairam = [...antes.keys()].filter((c) => !depois.has(c));
+    if (entraram.length) L.push(`- ${rotulo} que passaram a entrar: ${entraram.map((c) => `${c} — ${depois.get(c)}`).join('; ')}.`);
+    if (sairam.length) L.push(`- ${rotulo} que saíram: ${sairam.map((c) => `${c} — ${antes.get(c)}`).join('; ')}.`);
+    return entraram.length + sairam.length;
+  };
+  const porCodigo = (lista) => new Map((lista || []).map((x) => [x.codigo, x.titulo]));
+  const total = comparar(diag(anterior), diag(nova), 'Diagnósticos')
+    + comparar(porCodigo(anterior.noc), porCodigo(nova.noc), 'NOC')
+    + comparar(porCodigo(anterior.nic), porCodigo(nova.nic), 'NIC');
+  if (!total && pa.codigo === pn.codigo) L.push('- Os diagnósticos, NOC e NIC sugeridos continuam os mesmos.');
+  return L.join('\n');
+}
+
+module.exports = { montarResposta, conferirDecisao, textoMudancas };

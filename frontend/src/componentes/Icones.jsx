@@ -22,3 +22,6 @@ export const IconeSair = (p) => <Icone {...p}><path d="M9 21H5a2 2 0 0 1-2-2V5a2
 export const IconeDocumento = (p) => <Icone {...p}><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z" /><path d="M14 3v6h6M8 13h8M8 17h5" /></Icone>;
 export const IconeVoltar = (p) => <Icone {...p}><path d="M15 6l-6 6 6 6" /></Icone>;
 export const IconeRefazer = (p) => <Icone {...p}><path d="M20 12a8 8 0 1 1-2.34-5.66" /><path d="M20 4v5h-5" /></Icone>;
+export const IconeGostei = (p) => <Icone {...p}><path d="M7 11v9H4v-9h3zM7 11l4-7a2 2 0 0 1 3 1.7L13.4 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7" /></Icone>;
+export const IconeNaoGostei = (p) => <Icone {...p}><path d="M17 13V4h3v9h-3zM17 13l-4 7a2 2 0 0 1-3-1.7l.6-4.3H5a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 6.2 4H17" /></Icone>;
+export const IconeRevisar = (p) => <Icone {...p}><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1M9 12l2 2 4-4" /></Icone>;

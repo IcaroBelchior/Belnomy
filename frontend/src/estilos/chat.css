@@ -488,3 +488,66 @@
     font-size: 16px;
   }
 }
+
+.acao-mensagem.acao-ativa {
+  color: var(--titulo);
+}
+
+a.acao-mensagem {
+  text-decoration: none;
+}
+
+.msg-acoes {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.msg-avaliacao {
+  order: 10;
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 6px 0 4px 8px;
+}
+
+.msg-avaliacao > * {
+  max-width: 520px;
+}
+
+.msg-avaliacao label {
+  font-size: 13px;
+  color: var(--texto-secundario);
+}
+
+.msg-avaliacao textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-campo);
+  background: var(--campo);
+  color: var(--titulo);
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.msg-avaliacao-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.msg-avaliacao-acoes .botao {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13.5px;
+}
+
+.msg-agradecimento {
+  order: 10;
+  flex: 0 0 100%;
+  margin: 2px 0 0 8px;
+  font-size: 12.5px;
+  color: var(--texto-secundario);
+}

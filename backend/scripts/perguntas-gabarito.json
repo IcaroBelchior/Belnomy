@@ -1,0 +1,19 @@
+[
+  { "id": "p1", "nome": "Agradecimento", "mensagem": "obrigado!", "esperado": { "tipo": "conversa" } },
+  { "id": "p2", "nome": "Saudação", "mensagem": "oi, boa tarde! tudo bem?", "esperado": { "tipo": "conversa" } },
+  { "id": "p3", "nome": "Diferença entre dois diagnósticos pelo nome", "mensagem": "Qual a diferença entre Troca de gases prejudicada e Padrão respiratório ineficaz?", "esperado": { "tipo": "pergunta", "contexto": ["00030", "00032"] } },
+  { "id": "p4", "nome": "Nomes sem acento e com erro de digitação", "mensagem": "qual a diferenca entre troca de gazes prejudicada e padrao respiratorio inefikaz?", "esperado": { "tipo": "pergunta", "contexto": ["00030", "00032"] } },
+  { "id": "p5", "nome": "NIC pelo código", "mensagem": "O que é a NIC 3320?", "esperado": { "tipo": "pergunta", "contexto": ["nic:3320"] } },
+  { "id": "p6", "nome": "NIC pelo nome", "mensagem": "Para que serve a intervenção Monitoração respiratória?", "esperado": { "tipo": "pergunta", "contexto": ["nic:3350"] } },
+  { "id": "p7", "nome": "NOC ligados a um diagnóstico pelo nome", "mensagem": "Quais NOC estão ligados ao diagnóstico Dor aguda?", "esperado": { "tipo": "pergunta", "contexto": ["00132"] } },
+  { "id": "p8", "nome": "Pronome depois de uma análise", "caso": 1, "mensagem": "E as NIC dele, como eu aplico?", "esperado": { "tipo": "pergunta", "sobreAnalise": true, "contextoPrioritario": true } },
+  { "id": "p9", "nome": "Por que não outro diagnóstico", "caso": 1, "mensagem": "Por que não Padrão respiratório ineficaz?", "esperado": { "tipo": "pergunta", "sobreAnalise": true, "contexto": ["00032"] } },
+  { "id": "p10", "nome": "E se: retirar um achado", "caso": 3, "mensagem": "E se ela não tivesse edema?", "esperado": { "tipo": "caso", "complementa": true, "casoNaoContem": ["edema"] } },
+  { "id": "p11", "nome": "E se: mudar a idade", "caso": 1, "mensagem": "E se ele tivesse 8 anos?", "esperado": { "tipo": "caso", "complementa": true, "casoContem": ["8 anos"] } },
+  { "id": "p12", "nome": "Dados novos do mesmo paciente", "caso": 3, "mensagem": "Ela agora também apresenta confusão e sonolência", "esperado": { "tipo": "caso", "complementa": true, "casoContem": ["confus"] } },
+  { "id": "p13", "nome": "Caso com poucos dados", "mensagem": "Paciente com dor. Qual o diagnóstico?", "esperado": { "tipo": "caso", "poucosDados": true } },
+  { "id": "p14", "nome": "Pedido só das NIC", "mensagem": "Paciente de 60 anos com dor torácica em aperto, sudorese fria e náuseas. Quero só as NIC.", "esperado": { "tipo": "caso", "foco": "nic" } },
+  { "id": "p15", "nome": "Explicação mais simples", "caso": 2, "mensagem": "Não entendi, explica de um jeito mais simples", "esperado": { "tipo": "pergunta", "foco": "explicacao_simples" } },
+  { "id": "p16", "nome": "Negações no caso", "mensagem": "Paciente de 50 anos, afebril, nega dor, com tosse produtiva e secreção espessa difícil de eliminar. Qual o diagnóstico prioritário?", "esperado": { "tipo": "caso", "negados": ["dor", "febre"], "achadosNaoContem": ["dor", "febre"] } },
+  { "id": "p17", "nome": "Fora do tema", "mensagem": "Qual a capital da França?", "esperado": { "tipo": "pergunta" } }
+]

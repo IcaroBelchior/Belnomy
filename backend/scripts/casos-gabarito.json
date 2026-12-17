@@ -48,5 +48,53 @@
     "secundarios": [],
     "noc": ["0602", "0600", "2111", "2300"],
     "nic": ["4180", "2120", "1911", "2314"]
+  },
+  {
+    "id": 101,
+    "base": 1,
+    "nome": "DPOC com secreção — siglas e negações",
+    "conjunto": "variacao",
+    "observacao": "Variação do caso 1 (siglas e negações); o gabarito é herdado do caso 1. Confirmar com a enfermeira.",
+    "texto": "Pcte masc., 68a, DPOC, tabagista há 40 anos. Dispneia aos mínimos esforços, tosse c/ secreção espessa e esverdeada, roncos difusos à ausculta, SpO2 88% em AA, dificuldade p/ eliminar a secreção. Nega dor torácica, afebril. Qual o DE prioritário, com NOC e NIC?"
+  },
+  {
+    "id": 102,
+    "base": 1,
+    "nome": "DPOC com secreção — negações que distraem",
+    "conjunto": "variacao",
+    "observacao": "Variação do caso 1 (negações de sinais ausentes, que puxariam para outros diagnósticos se fossem lidos como achados); o gabarito é herdado do caso 1. Confirmar com a enfermeira.",
+    "texto": "Sr. José Almeida, 68 anos, masculino. DPOC, tabagista há 40 anos. Chega com dispneia aos mínimos esforços, tosse com secreção espessa e esverdeada, roncos difusos, SpO2 88% em ar ambiente, dificuldade para eliminar a secreção. Nega febre, nega dor torácica e não apresenta edema em membros inferiores. Qual o diagnóstico prioritário, com NOC e NIC?"
+  },
+  {
+    "id": 103,
+    "base": 2,
+    "nome": "Crise de asma (7 anos) — siglas",
+    "conjunto": "variacao",
+    "observacao": "Variação do caso 2 (siglas e escrita de prontuário); o gabarito é herdado do caso 2. Confirmar com a enfermeira.",
+    "texto": "Criança, masc., 7a, em crise asmática: sibilância audível, tiragem intercostal, FR 38 irpm, agitada, fala frases curtas. Mãe refere que ficou s/ usar a bombinha há 1 semana. Afebril. Qual o DE prioritário, com NOC e NIC?"
+  },
+  {
+    "id": 104,
+    "base": 3,
+    "nome": "Insuficiência cardíaca — siglas e negações",
+    "conjunto": "variacao",
+    "observacao": "Variação do caso 3 (siglas e negações); o gabarito é herdado do caso 3. Confirmar com a enfermeira.",
+    "texto": "Idosa, 74a, ICC descompensada, edema bilateral em MMII (+++/4+), ganho de 4 kg em 5 dias, ortopneia, estertores em bases pulmonares, uso irregular de furosemida. Nega dor torácica, afebril. Qual o DE prioritário, com NOC e NIC?"
+  },
+  {
+    "id": 105,
+    "base": 4,
+    "nome": "Dor torácica — siglas e negações",
+    "conjunto": "variacao",
+    "observacao": "Variação do caso 4 (siglas e negações); o gabarito é herdado do caso 4. Confirmar com a enfermeira.",
+    "texto": "Homem, 55a, dor precordial em aperto há 40 min irradiando p/ MSE, sudorese fria, náuseas, PA 160x100 mmHg, FC 104 bpm. Suspeita de IAM. Nega febre. Qual o DE prioritário, com NOC e NIC?"
+  },
+  {
+    "id": 106,
+    "base": 5,
+    "nome": "Cetoacidose — siglas",
+    "conjunto": "variacao",
+    "observacao": "Variação do caso 5 (siglas e escrita de prontuário); o gabarito é herdado do caso 5. Confirmar com a enfermeira.",
+    "texto": "Mulher, 32a, DM1, chega ao PS c/ poliúria, polidipsia, hálito cetônico, HGT 480 mg/dL, desidratada, respiração de Kussmaul. Gasometria c/ acidose metabólica. Afebril. Qual o DE prioritário, com NOC e NIC?"
   }
 ]

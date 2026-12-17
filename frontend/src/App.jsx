@@ -7,6 +7,7 @@ import VerifiqueEmail from './paginas/VerifiqueEmail';
 import EsqueciSenha from './paginas/EsqueciSenha';
 import Chat from './paginas/Chat';
 import Configuracoes from './paginas/Configuracoes';
+import Revisao from './paginas/Revisao';
 import Termos from './paginas/Termos';
 import Privacidade from './paginas/Privacidade';
 import NaoEncontrada from './paginas/NaoEncontrada';
@@ -18,6 +19,8 @@ export default function App() {
         <Route path="/" element={<Chat />} />
         <Route path="/c/:id" element={<Chat />} />
         <Route path="/configuracoes" element={<Configuracoes />} />
+        <Route path="/revisao" element={<Revisao />} />
+        <Route path="/revisao/:id" element={<Revisao />} />
       </Route>
       <Route path="/entrar" element={<RotaVisitante><Entrar /></RotaVisitante>} />
       <Route path="/cadastro" element={<RotaVisitante><Cadastro /></RotaVisitante>} />

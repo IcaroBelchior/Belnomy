@@ -25,7 +25,7 @@ const limitador = rateLimit({
 
 const linkConfirmacao = (token) => `${config.urlApi}/api/auth/confirmar?token=${token}`;
 const linkRedefinicao = (token) => `${config.urlApi}/api/auth/redefinir-senha?token=${token}`;
-const usuarioPublico = (u) => ({ id: u.id, nome: u.nome, email: u.email, emailVerificado: u.email_verificado, criadoEm: u.criado_em });
+const usuarioPublico = (u) => ({ id: u.id, nome: u.nome, email: u.email, emailVerificado: u.email_verificado, revisor: Boolean(u.revisor), criadoEm: u.criado_em });
 const logarFalha = (oque) => (e) => console.error(`Falha ao enviar e-mail (${oque}):`, e.message);
 const horarioBrasilia = () =>
   new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'America/Sao_Paulo' }).format(new Date()) + ' (horário de Brasília)';
@@ -111,7 +111,7 @@ router.post('/login', limitador, async (req, res) => {
   const em = normalizarEmail((req.body || {}).email);
   const senha = String((req.body || {}).senha || '');
   const { rows } = await pool.query(
-    'SELECT id, nome, email, senha_hash, email_verificado, sessao_versao, criado_em FROM usuarios WHERE lower(email) = $1', [em]
+    'SELECT * FROM usuarios WHERE lower(email) = $1', [em]
   );
   const usuario = rows[0];
   const senhaOk = await bcrypt.compare(senha, usuario ? usuario.senha_hash : HASH_FALSO);
@@ -133,7 +133,7 @@ router.post('/logout', (req, res) => {
 
 // GET /api/auth/eu
 router.get('/eu', autenticar, async (req, res) => {
-  const { rows } = await pool.query('SELECT id, nome, email, email_verificado, criado_em FROM usuarios WHERE id = $1', [req.usuarioId]);
+  const { rows } = await pool.query('SELECT * FROM usuarios WHERE id = $1', [req.usuarioId]);
   res.json({ usuario: usuarioPublico(rows[0]) });
 });
 

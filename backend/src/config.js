@@ -30,5 +30,7 @@ module.exports = {
     modeloEmbedding: process.env.EMBEDDING_MODEL || 'bge-m3',
     embeddingNaGpu: process.env.EMBEDDING_GPU === '1',
     contexto: Number(process.env.CHAT_CTX || 8192),
+    pensar: process.env.IA_PENSAR === '1',
+    votos: Math.max(1, Number(process.env.IA_VOTOS || 1)),
   },
 };

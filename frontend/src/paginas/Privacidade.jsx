@@ -72,6 +72,13 @@ export default function Privacidade() {
         <Link to="/termos">Termos de uso</Link>). Se algum dado assim for enviado por engano, você pode apagar a conversa ou a conta
         a qualquer momento.
       </p>
+      <p>
+        Você pode avaliar cada resposta com um polegar para cima ou para baixo e um comentário opcional. As análises de casos
+        clínicos e essas avaliações podem ser revisadas por um(a) enfermeiro(a) revisor(a) do Belnomy, <strong>sem o seu nome
+        ou e-mail</strong>, para corrigir a IA. Um caso revisado pode passar a servir de exemplo de raciocínio para a IA em casos
+        parecidos; o modelo em si não é treinado com ele. Se você apagar a conversa, as suas avaliações dela são apagadas; um caso
+        que já tenha sido revisado continua guardado, sem identificação, como exemplo.
+      </p>
 
       <h2>5. Com quem compartilhamos</h2>
       <p>Não vendemos nem alugamos seus dados. Eles só são compartilhados com:</p>

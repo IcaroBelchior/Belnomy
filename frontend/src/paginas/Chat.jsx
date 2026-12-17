@@ -88,6 +88,7 @@ export default function Chat() {
         if (evento === 'usuario') { if (tmpUsuario) trocar(tmpUsuario, d.mensagem); }
         else if (evento === 'etapa') setEtapa(d.texto);
         else if (evento === 'delta') trocar(tmpIa, (m) => ({ ...m, conteudo: m.conteudo + d.texto }));
+        else if (evento === 'reinicio') { trocar(tmpIa, (m) => ({ ...m, conteudo: '' })); setEtapa(d.texto); }
         else if (evento === 'titulo') atualizarLocal(chatId, { titulo: d.titulo });
         else if (evento === 'fim') {
           trocar(tmpIa, d.mensagem);
@@ -167,6 +168,12 @@ export default function Chat() {
     await gerar(`/chats/${chatId}/regenerar`, null, null, tmpIa);
   }, [chatId, gerar]);
 
+  // Guarda o polegar (e o comentário) do aluno numa resposta; null desfaz a avaliação.
+  const avaliar = useCallback(async (mensagemId, util, comentario = '') => {
+    const d = await api(`/chats/${chatId}/mensagens/${mensagemId}/avaliacao`, { metodo: 'POST', corpo: { util, comentario } });
+    setMensagens((lista) => lista.map((m) => (m.id === mensagemId ? { ...m, avaliacao: d.avaliacao } : m)));
+  }, [chatId]);
+
   useEffect(() => {
     const texto = local.state && local.state.iniciar;
     if (!texto || !chatId || iniciadas.has(local.key)) return;
@@ -230,6 +237,8 @@ export default function Chat() {
               ultima={i === mensagens.length - 1}
               aoEditar={editar}
               aoRegenerar={regenerar}
+              aoAvaliar={avaliar}
+              podeRevisar={Boolean(usuario.revisor)}
             />
           ))}
           <div ref={fimRef} className="chat-fim" />

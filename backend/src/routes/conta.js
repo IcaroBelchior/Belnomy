@@ -17,7 +17,7 @@ const limitador = rateLimit({
   message: { erro: 'Muitas tentativas. Aguarde alguns minutos e tente de novo.' },
 });
 const logarFalha = (oque) => (e) => console.error(`Falha ao enviar e-mail (${oque}):`, e.message);
-const usuarioPublico = (u) => ({ id: u.id, nome: u.nome, email: u.email, emailVerificado: u.email_verificado, criadoEm: u.criado_em });
+const usuarioPublico = (u) => ({ id: u.id, nome: u.nome, email: u.email, emailVerificado: u.email_verificado, revisor: Boolean(u.revisor), criadoEm: u.criado_em });
 
 router.use(autenticar);
 
@@ -33,7 +33,7 @@ router.patch('/perfil', async (req, res) => {
   const { erro, nome } = validarNome((req.body || {}).nome);
   if (erro) return res.status(400).json({ erro, campos: { nome: erro } });
   const { rows } = await pool.query(
-    'UPDATE usuarios SET nome = $1, atualizado_em = NOW() WHERE id = $2 RETURNING id, nome, email, email_verificado, criado_em',
+    'UPDATE usuarios SET nome = $1, atualizado_em = NOW() WHERE id = $2 RETURNING *',
     [nome, req.usuarioId]
   );
   res.json({ mensagem: 'Nome atualizado.', usuario: usuarioPublico(rows[0]) });

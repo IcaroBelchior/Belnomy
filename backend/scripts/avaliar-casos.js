@@ -8,7 +8,9 @@
 //   node scripts/avaliar-casos.js --rotulo=livro-novo     nome curto que entra no nome dos arquivos
 //   node scripts/avaliar-casos.js --comparar=scripts/resultados/avaliacao-....json   compara com uma rodada anterior
 //   node scripts/avaliar-casos.js --so-ligacoes           sem chamar a IA: quantos NOC/NIC do gabarito a base alcança
-// Cada caso é avaliado sem ele mesmo entre os exemplos, para a IA não copiar a resposta.
+//   node scripts/avaliar-casos.js --banco                 inclui os casos revisados no app (tabela casos_validados, origem "revisao")
+// Cada caso é avaliado sem ele mesmo entre os exemplos, para a IA não copiar a resposta. Os casos do conjunto "variacao"
+// reescrevem um caso de desenvolvimento ("base") com siglas, negações ou outras palavras e herdam o gabarito dele.
 // As ligações complementares (origem 'caso validado') vieram destes mesmos casos; para medir só o livro, use --sem-complementares.
 const fs = require('fs');
 const path = require('path');
@@ -23,9 +25,31 @@ const args = Object.fromEntries(process.argv.slice(2).map((a) => {
 }));
 const usarExemplos = !('sem-exemplos' in args);
 const ignorarOrigens = 'sem-complementares' in args ? ['caso validado'] : [];
-const casos = JSON.parse(fs.readFileSync(path.join(__dirname, 'casos-gabarito.json'), 'utf8'))
+const doArquivo = JSON.parse(fs.readFileSync(path.join(__dirname, 'casos-gabarito.json'), 'utf8'));
+const herdar = (c) => {
+  const base = c.base ? doArquivo.find((x) => x.id === c.base) : null;
+  if (!base) return { secundarios: [], noc: [], nic: [], ...c };
+  return { prioritario: base.prioritario, secundarios: base.secundarios || [], noc: base.noc || [], nic: base.nic || [], ...c };
+};
+let casos = doArquivo.map(herdar)
   .filter((c) => !args.caso || String(c.id) === String(args.caso))
   .filter((c) => !args.conjunto || (c.conjunto || 'desenvolvimento') === args.conjunto);
+
+// Casos revisados no app por enfermeiro(a), como casos de teste a mais.
+async function casosDoBanco() {
+  try {
+    const { rows } = await pool.query(
+      `SELECT codigo_externo, titulo, texto, prioritario, secundarios, noc, nic, conjunto FROM casos_validados
+       WHERE ativo AND origem = 'revisao' ORDER BY id`);
+    return rows.map((r) => ({
+      id: r.codigo_externo, nome: r.titulo.replace(/^Caso revisado: /, '').slice(0, 60), texto: r.texto, prioritario: r.prioritario,
+      secundarios: r.secundarios, noc: r.noc, nic: r.nic, conjunto: `revisado (${r.conjunto})`, codigoExemplo: r.codigo_externo,
+    }));
+  } catch (e) {
+    if (e.code === '42703') { console.log('Para usar --banco, rode a migração 016.'); return []; }
+    throw e;
+  }
+}
 
 const ORIGENS = { 'livro de ligações': 'livro', 'livro de ligações (adaptado)': 'livro, adaptado' };
 const rotuloOrigem = (o) => (o == null ? 'base anterior' : ORIGENS[o] || o);
@@ -155,7 +179,8 @@ async function avaliar(caso) {
   const base = { caso, conjunto: caso.conjunto || 'desenvolvimento' };
   let r;
   try {
-    r = await analisarCaso(caso.texto, { usarExemplos, excluirExemplos: [`gabarito-${caso.id}`], ignorarOrigens });
+    const excluir = [caso.codigoExemplo || `gabarito-${caso.id}`, ...(caso.base ? [`gabarito-${caso.base}`] : [])];
+    r = await analisarCaso(caso.texto, { usarExemplos, excluirExemplos: excluir, ignorarOrigens });
   } catch (e) {
     return { ...base, erro: e.message, segundos: (Date.now() - inicio) / 1000 };
   }
@@ -173,7 +198,12 @@ async function avaliar(caso) {
     condicoesDoLivro: dados.estrutura.condicoes,
     exemplos: dados.exemplos || [],
     problemaCentral: dados.problemaCentral || '',
-    coberturas: coberturas(dados.pacote),
+    coberturas: dados.coberturas
+      ? dados.coberturas.map((c) => `${c.codigo} ${c.forte}F/${c.moderada}M${c.soFisiologicas ? ' (só sinais fisiológicos)' : ''}`)
+      : coberturas(dados.pacote),
+    negados: dados.negados || [],
+    siglas: (dados.siglas || []).map((x) => x.sigla),
+    votos: dados.votos || null,
     diagnosticosEsperados: banco.diag.map((d) => ({ codigo: d.codigo, titulo: d.titulo })),
     prioritarioObtido: { codigo: dados.estrutura.prioritario.codigo, titulo: dados.estrutura.prioritario.titulo },
     prioritarioCerto: diagnosticos.situacaoEsperado === 'prioritário',
@@ -281,8 +311,11 @@ function linhasCaso(x) {
   if (x.erro) return [...L, `  Erro: ${x.erro}`];
   const d = x.diagnosticos;
   L.push(`  Achados: ${x.achados.join(' | ')}`);
+  if (x.negados && x.negados.length) L.push(`  Negados: ${x.negados.join(' | ')}`);
+  if (x.siglas && x.siglas.length) L.push(`  Siglas reconhecidas: ${x.siglas.join(', ')}`);
+  if (x.votos) L.push(`  Votos do prioritário: ${Object.entries(x.votos).map(([c, n]) => `${c} ${n}`).join(', ')}`);
   if (x.condicoes.length) L.push(`  Condições citadas: ${x.condicoes.join(', ')}${x.condicoesDoLivro.length ? ` (plano do livro usado: ${x.condicoesDoLivro.join(', ')})` : ''}`);
-  L.push(`  Exemplos usados: ${x.exemplos.length ? x.exemplos.map((e) => `${e.titulo} (${Math.round(e.similaridade * 100)}%)`).join(', ') : 'nenhum'}`);
+  L.push(`  Exemplos usados: ${x.exemplos.length ? x.exemplos.map((e) => `${e.titulo} (${Math.round(e.similaridade * 100)}%${e.metodo === 'caso' ? ', pelo caso inteiro' : ''})`).join(', ') : 'nenhum'}`);
   L.push(`  Candidatos: ${d.candidatos.map((c) => `${c.codigo} [${sinaisTexto(c.sinais)}]`).join(' | ')}`);
   L.push(`  Esperado ${x.caso.prioritario}: ${d.posicaoEsperado ? `posição ${d.posicaoEsperado} na busca, ${d.situacaoEsperado}` : 'NÃO apareceu na busca'}`);
   if (x.coberturas.length) L.push(`  Cobertura (F = forte, M = moderada): ${x.coberturas.join(' | ')}`);
@@ -322,7 +355,9 @@ function relatorio(configuracao, resumo, porConjunto, resultados, comparacao) {
     md.push(`**Busca:** ${d.posicaoEsperado ? `o esperado veio na posição ${d.posicaoEsperado} de ${d.candidatos.length}` : 'o esperado não veio entre os candidatos'}. Candidatos: ${d.candidatos.map((c) => `${c.codigo} — ${c.titulo} (${sinaisTexto(c.sinais)})`).join('; ')}.`, '');
     if (x.coberturas.length) md.push(`**Cobertura automática (F = forte, M = moderada):** ${x.coberturas.join(' | ')}`, '');
     md.push(`**Evidências do prioritário (pares achado → característica do banco):** ${d.evidencias.total} (${d.evidencias.forte} fortes, ${d.evidencias.moderada} moderadas, ${d.evidencias.fraca} fracas)`);
-    md.push(...d.evidencias.lista.map((e) => `- ${e.achado} → ${e.rotulo} "${e.descricao}" (${e.forca})`), '');
+    md.push(...d.evidencias.lista.map((e) => `- ${e.achado} → ${e.rotulo} "${e.descricao}" (${e.forca}${e.metodo === 'palavras' ? ', pelas palavras' : ''})`), '');
+    if (x.negados && x.negados.length) md.push(`**Achados negados no caso:** ${x.negados.join('; ')}`, '');
+    if (x.exemplos.length) md.push(`**Exemplos usados:** ${x.exemplos.map((e) => `${e.titulo} (${Math.round(e.similaridade * 100)}%)`).join('; ')}`, '');
     if (d.alemDoGabarito.length) md.push(`**Aplicáveis além do gabarito (conferir se fazem sentido):** ${d.alemDoGabarito.map((a) => `${a.codigo} — ${a.titulo}`).join('; ')}`, '');
     for (const tipo of ['noc', 'nic']) {
       const [esperados, alemDe] = tipo === 'noc' ? ['NOC esperados', 'Sugeridos'] : ['NIC esperadas', 'Sugeridas'];
@@ -398,6 +433,7 @@ async function relatorioDasLigacoes() {
 }
 
 async function main() {
+  if ('banco' in args) casos = [...casos, ...(await casosDoBanco())];
   if (!casos.length) { console.log('Nenhum caso encontrado.'); return; }
   if ('so-ligacoes' in args) { await relatorioDasLigacoes(); return; }
   const configuracao = {
@@ -409,7 +445,8 @@ async function main() {
     exemplos: usarExemplos,
     complementares: !ignorarOrigens.length,
     ajustes: Object.fromEntries(['LIMIAR_COBERTURA', 'LIMIAR_CONDICAO_ASSOCIADA', 'PESO_CONDICAO_ASSOCIADA', 'MAX_CANDIDATOS',
-      'LIMITE_NOC_POR_DIAGNOSTICO', 'LIMITE_NIC_POR_DIAGNOSTICO', 'LIMIAR_EXEMPLO', 'LIMIAR_CANDIDATO_EXEMPLO']
+      'LIMITE_NOC_POR_DIAGNOSTICO', 'LIMITE_NIC_POR_DIAGNOSTICO', 'LIMIAR_EXEMPLO', 'LIMIAR_CANDIDATO_EXEMPLO', 'LIMIAR_EXEMPLO_CASO_INTEIRO',
+      'MAX_EXEMPLOS', 'BUSCA_LEXICA', 'SIM_LEXICA_TOTAL', 'SIM_LEXICA_PARCIAL', 'LIMIAR_FORTE', 'LIMIAR_MODERADA', 'IA_PENSAR', 'IA_VOTOS']
       .filter((k) => process.env[k]).map((k) => [k, process.env[k]])),
     casos: casos.map((c) => c.id),
   };

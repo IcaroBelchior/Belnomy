@@ -53,8 +53,9 @@ async function nicPorNoc(id) {
   }
 }
 
+const { negadoNoTexto } = require('./texto');
+
 const SEM_ACENTO = (s) => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const NEGACAO = /\b(sem|nega|negou|nao tem|nao possui|ausencia de|nenhum|nenhuma)\s+(\S+\s+){0,3}$/;
 
 // Condições clínicas do livro (parte 3) citadas no texto do caso, pelos termos cadastrados, ignorando as negadas.
 async function condicoesDoCaso(texto) {
@@ -73,7 +74,7 @@ async function condicoesDoCaso(texto) {
     for (const termo of c.termos.filter((t) => !t.startsWith('!'))) {
       const t = normal(termo);
       const pos = alvo.indexOf(` ${t} `);
-      if (pos >= 0 && !NEGACAO.test(alvo.slice(Math.max(0, pos - 40), pos + 1))) {
+      if (pos >= 0 && !negadoNoTexto(texto, termo)) {
         achadas.push({ id: c.id, nome: c.nome, termo, referencia: c.referencia });
         break;
       }

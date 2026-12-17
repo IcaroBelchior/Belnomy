@@ -9,8 +9,9 @@ function TopoCelular({ aoAbrir }) {
   const { chats } = useChats();
   const rota = useMatch('/c/:id');
   const config = useMatch('/configuracoes');
+  const revisao = useMatch('/revisao/*');
   const chat = rota ? chats.find((c) => String(c.id) === rota.params.id) : null;
-  const titulo = config ? 'Configurações' : chat ? chat.titulo || 'Nova conversa' : 'Belnomy';
+  const titulo = config ? 'Configurações' : revisao ? 'Revisão' : chat ? chat.titulo || 'Nova conversa' : 'Belnomy';
   return (
     <header className="topo-celular">
       <button type="button" className="botao-icone" onClick={aoAbrir} aria-label="Abrir conversas"><IconeMenu /></button>

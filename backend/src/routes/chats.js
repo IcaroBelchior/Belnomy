@@ -3,7 +3,8 @@ const { rateLimit } = require('express-rate-limit');
 const pool = require('../db');
 const { autenticar } = require('../middlewares/autenticar');
 const { analisarCaso } = require('../ia/analise');
-const { classificar, responderPergunta, responderConversa, gerarTitulo, codigosInexistentes } = require('../ia/conversa');
+const { classificar, atualizarCaso, responderPergunta, responderConversa, gerarTitulo } = require('../ia/conversa');
+const { textoMudancas } = require('../ia/resposta');
 const { entrarNaFila } = require('../ia/fila');
 const { ErroIA } = require('../ia/ollama');
 const { geracaoDoUsuario, criarGeracao, conectar } = require('../ia/geracoes');
@@ -26,8 +27,22 @@ const chatPublico = (c) => ({ id: c.id, titulo: c.titulo, criadoEm: c.criado_em,
 
 // Tira do que vai para o navegador o pacote interno usado pela IA.
 function mensagemPublica(m) {
-  const { pacote, ...dados } = m.dados || {};
-  return { id: m.id, papel: m.papel, conteudo: m.conteudo, dados: m.dados ? dados : null, criadoEm: m.criado_em };
+  const { pacote, oferecidos, consultados, ...dados } = m.dados || {};
+  const avaliacao = typeof m.util === 'boolean' ? { util: m.util, comentario: m.comentario || '' } : null;
+  return { id: m.id, papel: m.papel, conteudo: m.conteudo, dados: m.dados ? dados : null, avaliacao, criadoEm: m.criado_em };
+}
+
+// Mensagens da conversa com a avaliação que o próprio aluno deu a cada resposta (sem a migração 016, sem avaliação).
+async function listarMensagens(chatId, usuarioId) {
+  try {
+    return (await pool.query(
+      `SELECT m.id, m.papel, m.conteudo, m.dados, m.criado_em, a.util, a.comentario
+       FROM mensagens m LEFT JOIN avaliacoes_respostas a ON a.mensagem_id = m.id AND a.usuario_id = $2
+       WHERE m.chat_id = $1 ORDER BY m.id`, [chatId, usuarioId])).rows;
+  } catch (e) {
+    if (e.code !== '42P01') throw e;
+    return (await pool.query('SELECT id, papel, conteudo, dados, criado_em FROM mensagens WHERE chat_id = $1 ORDER BY id', [chatId])).rows;
+  }
 }
 
 // Busca o chat só se ele pertencer ao usuário logado.
@@ -67,7 +82,7 @@ router.post('/', async (req, res) => {
 router.get('/:id', async (req, res) => {
   const chat = await buscarChat(req.params.id, req.usuarioId);
   if (!chat) return res.status(404).json({ erro: 'Conversa não encontrada.' });
-  const { rows } = await pool.query('SELECT id, papel, conteudo, dados, criado_em FROM mensagens WHERE chat_id = $1 ORDER BY id', [chat.id]);
+  const rows = await listarMensagens(chat.id, req.usuarioId);
   const ativa = geracaoDoUsuario(req.usuarioId);
   res.json({ chat: chatPublico(chat), mensagens: rows.map(mensagemPublica), gerando: Boolean(ativa && ativa.chatId === chat.id) });
 });
@@ -104,34 +119,48 @@ async function gerarResposta(g, chat, preparar) {
     liberar = await entrarNaFila(() => g.emitir('etapa', { texto: 'Aguardando a vez' }));
     if (signal.aborted) throw new Error('parado');
 
-    const ultimaAnalise = [...anteriores].reverse().find((m) => m.papel === 'ia' && m.dados && m.dados.tipo === 'analise' && m.dados.pacote);
+    const recentes = [...anteriores].reverse();
+    const ultimaAnalise = recentes.find((m) => m.papel === 'ia' && m.dados && m.dados.tipo === 'analise' && (m.dados.estrutura || m.dados.pacote));
+    const ultimaIa = recentes.find((m) => m.papel === 'ia');
+    const pedidoDados = ultimaIa && ultimaIa.dados && ultimaIa.dados.tipo === 'pedido_dados' ? ultimaIa : null;
     g.emitir('etapa', { texto: 'Pensando' });
-    const { tipo, complementa } = await classificar(conteudo, Boolean(ultimaAnalise), signal);
+    const pedido = await classificar(conteudo, Boolean(ultimaAnalise), signal);
 
     let texto;
     let dados;
     let idsDiagnosticos = null;
-    if (tipo === 'conversa') {
+    if (pedido.tipo === 'conversa') {
       texto = await responderConversa({
         mensagem: conteudo, historico: anteriores, signal,
         aoTexto: (t) => { parcial += t; g.emitir('delta', { texto: t }); },
       });
       dados = { tipo: 'conversa' };
-    } else if (tipo === 'caso') {
-      const caso = complementa && ultimaAnalise.dados.caso ? `${ultimaAnalise.dados.caso}\nDados novos do mesmo paciente: ${conteudo}` : conteudo;
-      const r = await analisarCaso(caso, { signal, aoEtapa: (t) => g.emitir('etapa', { texto: t }) });
+    } else if (pedido.tipo === 'caso') {
+      let caso = conteudo;
+      let mudancasCaso = null;
+      if (pedido.complementa && ultimaAnalise && ultimaAnalise.dados.caso) {
+        g.emitir('etapa', { texto: 'Atualizando o caso' });
+        ({ caso, mudancas: mudancasCaso } = await atualizarCaso(ultimaAnalise.dados.caso, conteudo, signal));
+      } else if (pedidoDados && pedidoDados.dados.caso) {
+        caso = `${pedidoDados.dados.caso}\n${conteudo}`;
+      }
+      const r = await analisarCaso(caso, { signal, foco: pedido.foco, aoEtapa: (t) => g.emitir('etapa', { texto: t }) });
       texto = r.texto;
-      dados = { ...r.dados, caso };
+      const anterior = ultimaAnalise && ultimaAnalise.dados.estrutura;
+      if (mudancasCaso && anterior && r.dados.estrutura) texto = `${textoMudancas(anterior, r.dados.estrutura, mudancasCaso)}\n\n${texto}`;
+      dados = { ...r.dados, caso, ...(mudancasCaso ? { mudancasCaso, analiseAnterior: ultimaAnalise.id } : {}) };
       idsDiagnosticos = r.ids ? r.ids.diagnosticos : null;
       g.emitir('delta', { texto });
     } else {
       g.emitir('etapa', { texto: 'Consultando a base' });
-      texto = await responderPergunta({
-        pergunta: conteudo, historico: anteriores, analiseAnterior: ultimaAnalise ? ultimaAnalise.dados : null, signal,
+      const r = await responderPergunta({
+        pergunta: conteudo, historico: anteriores, analiseAnterior: ultimaAnalise ? ultimaAnalise.dados : null,
+        sobreAnalise: pedido.sobreAnalise, foco: pedido.foco, signal,
         aoTexto: (t) => { parcial += t; g.emitir('delta', { texto: t }); },
+        aoReiniciar: () => { parcial = ''; g.emitir('reinicio', { texto: 'Conferindo os códigos citados' }); },
       });
-      const faltando = await codigosInexistentes(texto);
-      dados = { tipo: 'resposta', avisos: faltando.length ? [`códigos citados que não existem na base: ${faltando.join(', ')}`] : [] };
+      texto = r.texto;
+      dados = { tipo: 'resposta', avisos: r.avisos, foco: pedido.foco, refeita: r.refeita, referencias: r.referencias, consultados: r.consultados };
     }
 
     const iaMsg = (await pool.query(
@@ -213,6 +242,31 @@ router.post('/:id/regenerar', limiteMensagens, async (req, res) => {
     const anteriores = (await pool.query('SELECT id, papel, conteudo, dados FROM mensagens WHERE chat_id = $1 AND id < $2 ORDER BY id', [chat.id, ultima.id])).rows;
     return { usuarioMsg: ultima, anteriores };
   });
+});
+
+// POST /api/chats/:id/mensagens/:mensagemId/avaliacao  { util: true | false | null, comentario? }
+router.post('/:id/mensagens/:mensagemId/avaliacao', async (req, res) => {
+  const chat = await buscarChat(req.params.id, req.usuarioId);
+  if (!chat) return res.status(404).json({ erro: 'Conversa não encontrada.' });
+  const { rows } = await pool.query("SELECT id FROM mensagens WHERE id = $1 AND chat_id = $2 AND papel = 'ia'", [Number(req.params.mensagemId) || 0, chat.id]);
+  if (!rows[0]) return res.status(404).json({ erro: 'Resposta não encontrada.' });
+  const { util, comentario } = req.body || {};
+  if (util !== null && typeof util !== 'boolean') return res.status(400).json({ erro: 'Avaliação inválida.' });
+  const texto = String(comentario || '').trim().slice(0, 1000) || null;
+  try {
+    if (util === null) {
+      await pool.query('DELETE FROM avaliacoes_respostas WHERE mensagem_id = $1 AND usuario_id = $2', [rows[0].id, req.usuarioId]);
+      return res.json({ avaliacao: null });
+    }
+    await pool.query(
+      `INSERT INTO avaliacoes_respostas (mensagem_id, usuario_id, util, comentario) VALUES ($1, $2, $3, $4)
+       ON CONFLICT (mensagem_id, usuario_id) DO UPDATE SET util = EXCLUDED.util, comentario = EXCLUDED.comentario, atualizado_em = NOW()`,
+      [rows[0].id, req.usuarioId, util, texto]);
+    return res.json({ avaliacao: { util, comentario: texto || '' } });
+  } catch (e) {
+    if (e.code === '42P01') return res.status(503).json({ erro: 'A avaliação das respostas ainda não está ativada no servidor (falta a migração 016).' });
+    throw e;
+  }
 });
 
 // GET /api/chats/:id/acompanhar  — reconecta a uma resposta que ainda está sendo gerada

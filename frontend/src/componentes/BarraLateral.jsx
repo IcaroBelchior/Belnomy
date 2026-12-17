@@ -4,7 +4,7 @@ import { Logo, MarcaPensando } from './Logo';
 import Menu, { ItemMenu } from './Menu';
 import Dialogo from './Dialogo';
 import Botao from './Botao';
-import { IconeDocumento, IconeEngrenagem, IconeFechar, IconeLapis, IconeLixeira, IconeMais, IconeMais3, IconeSair } from './Icones';
+import { IconeDocumento, IconeEngrenagem, IconeFechar, IconeLapis, IconeLixeira, IconeMais, IconeMais3, IconeRevisar, IconeSair } from './Icones';
 import { useChats } from '../contexto/Chats';
 import { useSessao } from '../contexto/Sessao';
 
@@ -127,6 +127,9 @@ export default function BarraLateral({ aberta, aoFechar }) {
           </button>
           <Menu aberto={menuConta} aoFechar={fecharMenuConta} className="menu-conta">
             <ItemMenu icone={<IconeEngrenagem tamanho={16} />} onClick={() => { setMenuConta(false); aoFechar(); navegar('/configuracoes'); }}>Configurações</ItemMenu>
+            {usuario.revisor && (
+              <ItemMenu icone={<IconeRevisar tamanho={16} />} onClick={() => { setMenuConta(false); aoFechar(); navegar('/revisao'); }}>Revisão das respostas</ItemMenu>
+            )}
             <ItemMenu icone={<IconeDocumento tamanho={16} />} onClick={() => { setMenuConta(false); navegar('/termos'); }}>Termos e privacidade</ItemMenu>
             <ItemMenu icone={<IconeSair tamanho={16} />} onClick={() => sair()}>Sair</ItemMenu>
           </Menu>

@@ -17,6 +17,7 @@ app.get('/api/saude', (req, res) => res.json({ ok: true }));
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/conta', require('./routes/conta'));
 app.use('/api/chats', require('./routes/chats'));
+app.use('/api/revisao', require('./routes/revisao'));
 
 app.use((req, res) => res.status(404).json({ erro: 'Rota não encontrada.' }));
 app.use((err, req, res, next) => {

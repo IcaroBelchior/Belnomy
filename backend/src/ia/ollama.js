@@ -27,11 +27,12 @@ async function chamarChat(corpo, signal) {
 
 const opcoesPadrao = (extra = {}) => ({ temperature: 0, seed: 42, num_ctx: config.ia.contexto, ...extra });
 
-// Pede uma resposta em JSON seguindo o esquema e devolve o objeto.
-async function gerarJson({ sistema, usuario, esquema, opcoes, signal }) {
+// Pede uma resposta em JSON seguindo o esquema e devolve o objeto; com "pensar", o modelo raciocina antes de responder.
+async function gerarJson({ sistema, usuario, esquema, opcoes, signal, pensar = false }) {
   const options = opcoesPadrao(opcoes);
+  if (pensar && options.num_predict === undefined) options.num_predict = 8192;
   const r = await chamarChat({
-    model: config.ia.modeloChat, stream: false, think: false, format: esquema, options,
+    model: config.ia.modeloChat, stream: false, think: Boolean(pensar), format: esquema, options,
     messages: [{ role: 'system', content: sistema }, { role: 'user', content: usuario }],
   }, signal);
   const dados = await r.json();
@@ -41,6 +42,7 @@ async function gerarJson({ sistema, usuario, esquema, opcoes, signal }) {
   try {
     return JSON.parse(dados.message.content);
   } catch {
+    if (pensar) return gerarJson({ sistema, usuario, esquema, opcoes, signal, pensar: false });
     return null;
   }
 }
