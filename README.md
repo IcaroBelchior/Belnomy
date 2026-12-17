@@ -73,11 +73,13 @@ Para dar o papel de revisor a uma conta: `UPDATE usuarios SET revisor = TRUE WHE
 | Fonte | Uso no Belnomy |
 | --- | --- |
 | NANDA-I 2024-2026 (13ª ed.) | Diagnósticos, definições, características, fatores e condições associadas |
-| NIC, 7ª edição | Intervenções, definições e taxonomia (domínios e classes) |
-| NOC, 6ª edição | Resultados, definições e classes |
+| NIC, 7ª edição | Intervenções, definições, atividades e taxonomia (domínios e classes) |
+| NOC, 6ª edição | Resultados, definições, indicadores e classes |
 | *Ligações NANDA-NOC-NIC* (Johnson et al.) | Ligações diagnóstico → resultado → intervenção e planos de condições clínicas |
 
 As ligações do livro foram extraídas das tabelas por OCR, conferidas com as páginas originais e adaptadas para a NANDA-I 2024-2026 quando o diagnóstico mudou de título ou foi retirado. Cada ligação guarda a sua origem (livro, livro adaptado, caso validado ou raciocínio clínico), e a resposta mostra essa origem ao estudante.
+
+As atividades das NIC (13.802, das 565 intervenções) e os indicadores dos NOC (11.558, dos 540 resultados) foram extraídos dos PDFs dos livros com os scripts de [`backend/scripts/extracao`](backend/scripts/extracao). Quando o estudante pergunta como aplicar uma NIC ou como avaliar um NOC, a IA recebe as atividades e os indicadores do livro e responde com base neles. Por causa dos direitos autorais, os arquivos gerados ficam em `backend/dados`, fora deste repositório, e entram no banco com `node scripts/importar-atividades-indicadores.js`.
 
 As migrações em [`backend/sql`](backend/sql) complementam a base:
 
@@ -104,7 +106,7 @@ As migrações em [`backend/sql`](backend/sql) complementam a base:
 Belnomy/
 ├── backend/
 │   ├── sql/              migrações da base de conhecimento
-│   ├── scripts/          embeddings, importação e avaliação dos casos e da conversa
+│   ├── scripts/          embeddings, importação, extração dos livros e avaliação dos casos e da conversa
 │   └── src/
 │       ├── ia/           análise de casos, conversa, busca por nome, ligações, ranking e aprendizado
 │       ├── routes/       API: autenticação, conta, conversas e revisão
@@ -139,6 +141,7 @@ Belnomy/
    node scripts/gerar-embeddings.js
    node scripts/gerar-embeddings-caracteristicas.js
    node scripts/importar-casos.js        # casos do gabarito como exemplos
+   node scripts/importar-atividades-indicadores.js   # atividades das NIC e indicadores dos NOC (backend/dados)
    npm run dev                 # API em http://localhost:3001
    ```
 

@@ -5,3 +5,6 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
+__pycache__/
+# atividades e indicadores extraídos dos livros (direitos autorais)
+backend/dados/
